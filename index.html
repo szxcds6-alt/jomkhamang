@@ -202,7 +202,8 @@ const SP=[{n:'หายตัว',c:'#b7a6ff',m:20,cd:10,p:32000,ch:'นะ ป�
 let en=[],pr=[],fx=[],over=false,score=0,spawn=1,t=0,cdT=[0,0,0,0,0],hp=100,mana=100,hurtCd=0;
 const TT=[{hp:100,dr:0,at:0},{hp:130,dr:.05,at:.1},{hp:140,dr:.1,at:.2},{hp:150,dr:.15,at:.3},{hp:170,dr:.2,at:.4}];
 let coins=0,own=[0,1,0,0],used=[],tat=0,maxhp=100,bag={},store={},pk=1,bagLv=0,rentIds=[],ug=false,milk=0,wown=[],weq=-1,ammoG=0,ammoA=0,outfit=0,ownO=[0];const BAG=[10,20,40,80];
-try{const d=JSON.parse(localStorage.getItem('wz'));if(d){coins=d.coins|0;if(d.v==3){own=d.own;tat=d.tat|0;maxhp=TT[tat].hp;hp=maxhp}used=d.used||used;bag=d.bag||bag;store=d.store||store;pk=d.pk||1;bagLv=d.bagLv|0;rentIds=d.rent||rentIds;milk=d.milk|0;wown=d.wown||wown;weq=d.weq==null?-1:d.weq;ammoG=d.ammoG|0;ammoA=d.ammoA|0;outfit=d.outfit|0;ownO=d.ownO||ownO}}catch(e){}
+function readSave(k){try{const r=localStorage.getItem(k),d=JSON.parse(r);if(d&&typeof d=='object')return{r,d}}catch(e){}return null}
+try{const main=readSave('wz'),sv=main||readSave('wz_backup');if(main)try{localStorage.setItem('wz_backup',main.r)}catch(e){}const d=sv&&sv.d;if(d){coins=d.coins|0;if(d.v>=3){own=d.own||own;tat=d.tat|0;maxhp=TT[tat].hp;hp=maxhp}used=d.used||used;bag=d.bag||bag;store=d.store||store;pk=d.pk||1;bagLv=d.bagLv|0;rentIds=d.rent||rentIds;milk=d.milk|0;wown=d.wown||wown;weq=d.weq==null?-1:d.weq;ammoG=d.ammoG|0;ammoA=d.ammoA|0;outfit=d.outfit|0;ownO=d.ownO||ownO}}catch(e){}
 const keys={},mv=new THREE.Vector3(),joy={x:0,y:0};
 const btns=SP.map((s,i)=>{const b=document.createElement('button');b.style.setProperty('--c',s.c);b.innerHTML='<i>'+(i+1)+'</i>'+s.n+'<small></small>';b.onpointerdown=e=>{e.stopPropagation();cast(i)};$('btns').appendChild(b);return b});
 function near(p,r,ex=[],an=false){let b=null,bd=r;for(const e of en){if(ex.includes(e)||(e.an&&!an))continue;const d=Math.hypot(e.g.position.x-p.x,e.g.position.z-p.z)-(e.hr||0);if(d<bd){bd=d;b=e}}return b}
