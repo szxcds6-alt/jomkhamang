@@ -6,6 +6,7 @@
 <meta name="claude:search" content="เกม 3 มิติสไตล์โรบล็อก ผู้เล่นควบคุมพ่อมดตัวเหลี่ยมเดินในทุ่งกลางคืน ร่ายเวทไฟ น้ำแข็ง และสายฟ้าใส่ซอมบี้ที่วิ่งเข้ามา ใช้จอยสติ๊กบนมือถือหรือคีย์ WASD บนคอมพิวเตอร์ คล้ายเกมในโรบล็อกและเกมเอาชีวิตรอดแบบเรียบง่าย">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
 <style>
 :root{--ink:#ece8ff;color-scheme:dark;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
@@ -251,11 +252,11 @@ P.add(RB(.26,1.08,.6,0x1e1a20,-.36,1.5),RB(.26,1.08,.6,0x1e1a20,.36,1.5),RB(.06,
 const SP=[{n:'หายตัว',c:'#b7a6ff',m:20,cd:10,p:32000,ch:'นะ ปิดตา|โม ไม่เห็น|พุท ซ่อนไว้|ธา หลับอยู่|ยะ หายตัวไป|นะโม พุทธายะ ยะทาพุโนนะ'},{n:'กระสุนคต',c:'#ffd24a',m:30,cd:8,p:0,ch:'นะโม|พุทธายะ'},{n:'วิ่งไว',c:'#4fe0c8',m:15,cd:3,p:62000,ch:'วิ่งไว'},{n:'ผนึกวง',c:'#ff6bd6',m:30,cd:6,p:150000,ch:'วาโท|โนอะ|มะมะ|วาวา'},{n:'เกราะเพชร',c:'#ffd24a',m:40,cd:25,p:90000,ch:'พะมะนะทะ|ยะอะพะมะ|เกราะเพชรคุ้มกาย'},{n:'มหาอุด',c:'#9fb3ff',m:40,cd:25,p:110000,ch:'มหาอุด|อุดปากกระบอก|อุดบาดแผล'},{n:'แปลงร่างนาค',c:'#39e0b0',m:60,cd:60,p:0,rw:1,ch:'นาคา|นาคราช|พญานาค|แปลงกายา'},{n:'ควายธนู',c:'#c8a060',m:50,cd:30,p:220000,ch:'ควายธนู|ตื่นเถิด|วิ่งรุก|ชนศัตรู'},{n:'พญานาคพิทักษ์',c:'#5dff9a',m:50,cd:30,p:0,rw:1,ch:'นาคราช|ผุดจากบาดาล|พิทักษ์กาย'},{n:'คงกระพัน',c:'#ff9a5a',m:35,cd:25,p:90000,ch:'คงกระพัน|ชาตรี'}];
 let en=[],pr=[],fx=[],over=false,score=0,spawn=1,t=0,cdT=[0,0,0,0,0],hp=100,mana=100,hurtCd=0;
 const TT=[{hp:100,dr:0,at:0},{hp:130,dr:.05,at:.1},{hp:140,dr:.1,at:.2},{hp:150,dr:.15,at:.3},{hp:170,dr:.2,at:.4}];
-let hasPk=false,held=false,coins=5000,own=[0,1,0,0],used=[],tat=0,maxhp=100,bag={},store={},pk=1,bagLv=0,rentIds=[],ug=false,milk=0,wown=[],weq=-1,ammoG=0,ammoA=0,outfit=0,ownO=[0];const BAG=[10,20,40,80];
+let gorb=0,hasPk=false,held=false,coins=5000,own=[0,1,0,0],used=[],tat=0,maxhp=100,bag={},store={},pk=1,bagLv=0,rentIds=[],ug=false,milk=0,wown=[],weq=-1,ammoG=0,ammoA=0,outfit=0,ownO=[0];const BAG=[10,20,40,80];
 let ACC={list:[],cur:null};try{ACC=JSON.parse(localStorage.getItem('wz_acc'))||ACC}catch(e){}
 const me=ACC.list.find(a=>a.id===ACC.cur),KEY=me?'wz'+me.id:'wz_guest',BK=KEY=='wz'?'wz_backup':KEY+'_bk';let noSave=!me;
 function readSave(k){try{const r=localStorage.getItem(k),d=JSON.parse(r);if(d&&typeof d=='object')return{r,d}}catch(e){}return null}
-try{const main=me&&readSave(KEY),sv=me&&(main||readSave(BK));if(main)try{localStorage.setItem(BK,main.r)}catch(e){}const d=sv&&sv.d;if(d){coins=d.coins|0;if(d.v>=3){own=d.own||own;tat=d.tat|0;maxhp=TT[tat].hp;hp=maxhp}used=d.used||used;bag=d.bag||bag;store=d.store||store;pk=d.pk||1;bagLv=d.bagLv|0;rentIds=d.rent||rentIds;hasPk=!!d.hasPk||(d.pk|0)>1;held=hasPk&&!!d.held;if(!d.gift)coins=Math.max(coins,5000);milk=d.milk|0;wown=d.wown||wown;weq=d.weq==null?-1:d.weq;ammoG=d.ammoG|0;ammoA=d.ammoA|0;outfit=d.outfit|0;ownO=d.ownO||ownO}}catch(e){}
+try{const main=me&&readSave(KEY),sv=me&&(main||readSave(BK));if(main)try{localStorage.setItem(BK,main.r)}catch(e){}const d=sv&&sv.d;if(d){coins=d.coins|0;if(d.v>=3){own=d.own||own;tat=d.tat|0;maxhp=TT[tat].hp;hp=maxhp}used=d.used||used;bag=d.bag||bag;store=d.store||store;pk=d.pk||1;bagLv=d.bagLv|0;rentIds=d.rent||rentIds;gorb=d.gorb|0;hasPk=!!d.hasPk||(d.pk|0)>1;held=hasPk&&!!d.held;if(!d.gift)coins=Math.max(coins,5000);milk=d.milk|0;wown=d.wown||wown;weq=d.weq==null?-1:d.weq;ammoG=d.ammoG|0;ammoA=d.ammoA|0;outfit=d.outfit|0;ownO=d.ownO||ownO}}catch(e){}
 const keys={},mv=new THREE.Vector3(),joy={x:0,y:0};
 const btns=SP.map((s,i)=>{const b=document.createElement('button');b.style.setProperty('--c',s.c);b.innerHTML='<i>'+(i+1)+'</i>'+s.n+'<small></small>';b.onpointerdown=e=>{e.stopPropagation();cast(i)};$('btns').appendChild(b);return b});
 function near(p,r,ex=[],an=false){let b=null,bd=r;for(const e of en){if(ex.includes(e)||(e.an&&!an))continue;const d=Math.hypot(e.g.position.x-p.x,e.g.position.z-p.z)-(e.hr||0);if(d<bd){bd=d;b=e}}return b}
@@ -283,12 +284,14 @@ function send(n){if(RM)RM.emit('cast',{s:n,x:+P.position.x.toFixed(1),z:+P.posit
 function cast(i){
 if(over||!own[i]||mana<SP[i].m||cdT[i]>0)return;
 if(chn){toast('กำลังท่องอยู่ ท่องได้ทีละคาถา');return}
+if(i==8&&gorb<1){toast('ต้องมีดวงแก้วพญานาค 1 ดวง หาได้จากการขุดแร่');return}
 if(i==1&&(!gunOut||weq!=1||ammoG<1)){toast('ต้องถือปืนลูกโม่และมีกระสุน');return}
 if(inv>0)unhide();
 mana-=SP[i].m;cdT[i]=SP[i].cd;orb.material.color.set(SP[i].c);const V=VOICE[i],T=(V?V[1]:SP[i].ch.split('|').length*(i==0?1.4:1.7))*(1-.042*medLv());sing(SP[i].ch,V,T);
 if(i==3){stp=5.6;aura=new THREE.Group();[[.15,11],[.25,6],[2.9,3]].forEach(a=>{const m=disc(a[1]);m.rotation.x=-Math.PI/2;m.position.y=a[0];aura.add(m)});const bk=disc(4.5);bk.position.set(0,2.4,-1.3);aura.add(bk);const bm=new THREE.MeshBasicMaterial({color:0xffdf70,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending});for(let k=0;k<12;k++){const t=k*.524,m=new THREE.Mesh(new THREE.ConeGeometry(.12,5+(k%2)*3,6),bm);m.position.set(Math.cos(t)*4.6,2.5+(k%2)*1.5,Math.sin(t)*4.6);aura.add(m)}sc.add(aura)}
 if(sitting)sit(false);chn={i,t:0,T};if(i==3)stp=chn.T+.4}
 function apply(i){
+if(i==8){if(gorb<1)return;gorb--;save();toast('ใช้ดวงแก้ว 1 ดวง เหลือ '+gorb)}
 if(i==0){inv=12;vis(.3);en.forEach(e=>e.hunt=false)}
 else if(i==1){if(weq!=1||ammoG<1){toast('ต้องถือปืนลูกโม่');return}ammoG--;const m=new THREE.Mesh(new THREE.SphereGeometry(.35,10,8),new THREE.MeshBasicMaterial({color:0xfff0a0}));m.position.copy(P.position).setY(2);sc.add(m);shot={m,t:0};toast('ลากนิ้วฝั่งขวาเพื่อบังคับกระสุน')}
 else if(i==2){run=8;send(2)}
@@ -396,7 +399,7 @@ const clock=new THREE.Clock();
 
 function restart(){en.forEach(e=>sc.remove(e.g));pr.forEach(p=>sc.remove(p.m));fx.forEach(f=>sc.remove(f.m));en=[];pr=[];fx=[];score=0;hp=5;mana=100;over=false;food=100;if(boss){boss.segs.forEach(s=>sc.remove(s));boss=null;$('boss').style.display='none'}spawnAnimals();P.position.set(0,0,0);$('sc').textContent=0;$('end').style.display='none'}
 function toast(s){const t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2200)}
-function save(){if(noSave)return;try{localStorage.setItem(KEY,JSON.stringify({v:3,gift:1,hasPk,held,coins,own,used,tat,bag,store,pk,bagLv,milk,wown,weq,ammoG,ammoA,outfit,ownO,rent:houses.filter(h=>h.rented).map(h=>h.id)}))}catch(e){}}
+function save(){if(noSave)return;try{localStorage.setItem(KEY,JSON.stringify({v:3,gift:1,gorb,hasPk,held,coins,own,used,tat,bag,store,pk,bagLv,milk,wown,weq,ammoG,ammoA,outfit,ownO,rent:houses.filter(h=>h.rented).map(h=>h.id)}))}catch(e){}}
 $('sv').onclick=()=>{save();const c=btoa(unescape(encodeURIComponent(localStorage.getItem(KEY)||'')));$('svt').value=c;$('svt').select();try{navigator.clipboard.writeText(c)}catch(e){}$('mm').textContent='คัดลอกรหัสเซฟแล้ว เก็บไว้ให้ดี'};
 $('ld').onclick=()=>{try{const r=decodeURIComponent(escape(atob($('svt').value.trim()))),d=JSON.parse(r);if(!(d.v>=3&&Array.isArray(d.own)))throw 0;noSave=true;localStorage.setItem(KEY,r);localStorage.setItem(BK,r);location.reload()}catch(e){noSave=false;$('mm').textContent='รหัสเซฟไม่ถูกต้อง'}};
 function setAcc(id){save();noSave=true;ACC.cur=id;try{localStorage.setItem('wz_acc',JSON.stringify(ACC));location.reload()}catch(e){toast('เบราว์เซอร์นี้บันทึกบัญชีไม่ได้')}}
@@ -607,9 +610,9 @@ function renderBuy(){const it=$('items');it.innerHTML='';const add=(t,f,dis)=>{c
 add('ขายทั้งหมด<br><small>'+bagN()+' ชิ้น</small>',()=>toast('ขายได้ '+sellAll()+' เหรียญ'),!ks.length);
 ks.forEach(k=>add(OT[k].n+' x'+bag[k]+'<br><small>ขาย 🪙~'+(OT[k].v*bag[k]).toLocaleString()+'</small>',()=>{const o=OT[k];for(let i=0;i<bag[k];i++)coins+=Math.round(o.v+(o.r?(Math.random()*2-1)*o.r:0));delete bag[k];save()},false));$('sc2').textContent=coins}
 function openBag(){shopOpen=true;$('sh3').textContent='กระเป๋าเป้';const it=$('items');it.innerHTML='';it.style.gridTemplateColumns='repeat(5,1fr)';const L=[];for(const k in bag)for(let i=0;i<bag[k];i++)L.push(OT[k]);
-$('say').textContent='ใช้ไป '+L.length+' / '+BAG[bagLv]+' ช่อง';for(let i=0;i<BAG[bagLv];i++){const d=document.createElement('div'),o=L[i];d.style.cssText='aspect-ratio:1;border-radius:8px;border:2px solid #4b3a9c;background:#150f2e;display:flex;align-items:center;justify-content:center;font-size:9px;overflow:hidden';if(o){d.textContent=o.n;d.style.borderColor='#'+o.c.toString(16).padStart(6,'0')}it.appendChild(d)}$('sc2').textContent=coins;$('shop').style.display='flex';const ed=document.createElement('div');ed.id='edit';$('items').before(ed);drawEdit()}
+$('say').textContent='ใช้ไป '+L.length+' / '+BAG[bagLv]+' ช่อง · 🔮 ดวงแก้วพญานาค '+gorb;for(let i=0;i<BAG[bagLv];i++){const d=document.createElement('div'),o=L[i];d.style.cssText='aspect-ratio:1;border-radius:8px;border:2px solid #4b3a9c;background:#150f2e;display:flex;align-items:center;justify-content:center;font-size:9px;overflow:hidden';if(o){d.textContent=o.n;d.style.borderColor='#'+o.c.toString(16).padStart(6,'0')}it.appendChild(d)}$('sc2').textContent=coins;$('shop').style.display='flex';const ed=document.createElement('div');ed.id='edit';$('items').before(ed);drawEdit()}
 function openFood(){shopOpen=true;$('sh3').textContent='ร้านขายของ';$('say').textContent='รับอะไรดีจ๊ะ';renderFood();$('shop').style.display='flex'}
-function mine(r){if(!held){toast('ต้องถือพิกแอคก่อน');return}if(food<5){toast('หิวเกินไป ไปกินอะไรก่อน');return}const o=OT[r.ty];if(pk<o.lv){toast('ต้องใช้พิกแอคระดับ '+o.lv+' ขึ้นไป');return}if(bagN()>=BAG[bagLv]){toast('กระเป๋าเต็ม ไปขายแร่หรือเก็บเข้าหีบ');return}const need=Math.max(3,3+o.lv-(pk>>2));r.hit=(r.hit||0)+1;food-=1;if(r.hit<need){r.m.scale.setScalar(1-.35*r.hit/need);toast('ตอก'+o.n+' '+r.hit+'/'+need);return}r.hit=0;r.m.scale.setScalar(1);const n=Math.random()<(pk-1)*.08?2:1;bag[r.ty]=(bag[r.ty]||0)+n;if(r.ty==4||r.ty==6)rareAlert(r.ty,0);r.m.visible=false;r.t=Math.max(8,25-pk*2);toast('ขุดได้'+o.n+(n>1?' x2':'')+' ('+bagN()+'/'+BAG[bagLv]+')');save()}
+function mine(r){if(!held){toast('ต้องถือพิกแอคก่อน');return}if(food<5){toast('หิวเกินไป ไปกินอะไรก่อน');return}const o=OT[r.ty];if(pk<o.lv){toast('ต้องใช้พิกแอคระดับ '+o.lv+' ขึ้นไป');return}if(bagN()>=BAG[bagLv]){toast('กระเป๋าเต็ม ไปขายแร่หรือเก็บเข้าหีบ');return}const need=Math.max(3,3+o.lv-(pk>>2));r.hit=(r.hit||0)+1;food-=1;if(r.hit<need){r.m.scale.setScalar(1-.35*r.hit/need);toast('ตอก'+o.n+' '+r.hit+'/'+need);return}r.hit=0;r.m.scale.setScalar(1);if(Math.random()<.08){gorb++;banner('🔮 ได้ดวงแก้วพญานาค! มี '+gorb);save()}const n=Math.random()<(pk-1)*.08?2:1;bag[r.ty]=(bag[r.ty]||0)+n;if(r.ty==4||r.ty==6)rareAlert(r.ty,0);r.m.visible=false;r.t=Math.max(8,25-pk*2);toast('ขุดได้'+o.n+(n>1?' x2':'')+' ('+bagN()+'/'+BAG[bagLv]+')');save()}
 function die(){over=true;save();$('res').textContent='ฆ่าได้ '+score+' ตัว';$('end').style.display='flex'}
 function aim(){let tp=null,bd=30;const t=near(P.position,30,[],true);if(t){tp=t.g.position;bd=tp.distanceTo(P.position)}
 rpl.forEach(g=>{if(g.inv)return;const dd=g.position.distanceTo(P.position);if(dd<bd){bd=dd;tp=g.position}});
